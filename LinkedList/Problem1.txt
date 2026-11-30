@@ -1,0 +1,75 @@
+import java.util.*;
+class Node{
+  int data;
+  Node next;
+  Node(int val){
+    this.data = val;
+    this.next = null;
+  }
+}
+public class Main {
+    public static Node form_list(int[] arr){
+      Node head = new Node(0);
+      Node curr = head;
+      for (int i = 0; i<arr.length; i++){
+        curr.next = new Node(arr[i]);
+        curr = curr.next;
+      }
+      return head.next;
+    }
+    public static void print_list(Node head){
+      Node curr = head;
+      while (curr != null){
+        System.out.println(curr.data);
+        curr = curr.next;
+      }
+    }
+
+    public static Node reverse(Node head, int k){
+      Node prev = null;
+      Node curr = head;
+      Node prev1 = null;
+      Node orghead = prev1;
+      Node next1 = null;
+      int c = 0;
+      while (curr != null){
+        Node next = curr.next;
+        curr.next = prev;
+        prev = curr;
+        c++;
+        if (c == k){
+          if (prev1 == null){
+            prev1 = head;
+            orghead = curr;
+            prev = null;
+            next1 = next;
+          }
+          else{
+            prev1.next = curr;
+            prev1 = next1;
+            next1 = next;
+            prev = null;
+          }
+          c = 0;
+        }
+        if (next != null)
+          curr = next;
+        else 
+          break;
+      }
+      if (curr != null){
+        prev1.next = curr;
+        //print_list(curr);
+        //System.out.println(prev1.data);
+      }
+      return orghead;
+    }
+
+    public static void main(String[] args) {
+        Node head = form_list(new int[]{1,2,3,4,5,6,7,8,9,10,11,12});
+        //print_list(head);
+        Node temp = reverse(head, 5);
+        System.out.println("=========");
+        print_list(temp);
+    }
+}
