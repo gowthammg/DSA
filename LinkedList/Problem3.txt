@@ -1,0 +1,35 @@
+public class Solution {
+   public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+    int asize = 0;
+    int bsize = 0;
+    ListNode a = headA;
+    ListNode b = headB;
+    while (a != null){
+        asize++;
+        a = a.next;
+    }
+    while (b != null){
+        bsize++;
+        b = b.next;
+    }
+    int diff = (asize>bsize)? asize-bsize : bsize-asize;
+    int curr = 0;
+    if (asize > bsize){
+        while (curr < diff){
+            headA = headA.next;
+            curr++;
+        }
+    }
+    else{
+        while (curr < diff){
+            headB = headB.next;
+            curr++;
+        }
+    }
+    while (headA != headB){
+        headA = headA.next;
+        headB = headB.next;
+    }
+    return headA;
+}
+}
