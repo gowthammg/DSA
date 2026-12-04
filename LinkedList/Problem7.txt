@@ -1,0 +1,75 @@
+7. Rearrange Linked List in Zigzag Order: Given a linked list, rearrange it in the order L0 → Ln → L1 → Ln-1 → L2 → Ln-2 ....
+Input: head = [1, 2, 3, 4, 5]
+Output: [1, 5, 2, 4, 3]
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public static ListNode reverse(ListNode head){
+        ListNode prev = null;
+        while (head != null){
+            ListNode temp = head.next;
+            head.next = prev;
+            prev = head;
+            if (temp == null)
+                break;
+            head = temp;
+        }
+        return head;
+    }
+    public void reorderList(ListNode head) {
+        // find the middle of the linked list
+        // reverse the second half of the list
+        // merge the both nodes together
+        ListNode slow = head;
+        ListNode fast = head;
+        if (head != null)
+            fast = head.next;
+        if (fast != null)
+            fast = fast.next;
+        while (fast != null){
+            slow = slow.next;
+            fast = fast.next;
+            if (fast != null)
+                fast = fast.next;
+        }
+        //System.out.println(slow.val);
+        ListNode middle = slow.next;
+        middle = reverse(middle);
+        slow.next = null;
+        ListNode curr = middle;
+        curr = head;
+        ListNode temp = head;
+        ListNode prev = null;
+        if (middle != null){
+            while (temp != null){
+                if (prev == null){
+                    prev = head;
+                    head = head.next;
+                    prev.next = middle;
+                    middle = middle.next;
+                    prev = prev.next;
+                }
+                else{
+                    prev.next = head;
+                    head = head.next;
+                    prev = prev.next;
+                    prev.next = middle;
+                    if (middle != null)
+                        middle = middle.next;
+                    prev = prev.next;
+                }
+                temp = head;
+            }
+        }
+        //return slow.next;
+    }
+}
+
