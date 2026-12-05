@@ -1,0 +1,30 @@
+11. Given an array of integers and an integer k, find the length of the longest contiguous subarray whose sum is equal to k.
+Input: arr = [10, 5, 2, 7, 1, 9], k = 15
+Output: 4
+import java.util.*;
+
+
+public class Main {
+    public static void main(String[] args) {
+
+
+      // TC - O(N) SC - O(N)
+      int[] arr = new int[]{10, 5, 2, 7, 1, 9};
+      int target = 15;
+      Map<Integer, Integer> index = new HashMap<>();
+      index.put(0, -1);
+      int max = 0;
+      int currsum = 0;
+      for (int i = 0; i<arr.length; i++){
+        currsum += arr[i];
+        index.put(currsum, i);
+        if (index.get(currsum-target) != null){
+          if (max < i-index.get(currsum-target)){
+            max = i-index.get(currsum-target);
+          }
+        }
+        System.out.println(max+" "+index);
+      }
+      System.out.println(max);
+    }
+}
