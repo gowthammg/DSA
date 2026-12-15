@@ -1,0 +1,37 @@
+class Solution {
+    public static void traverse(TreeNode root, List<Integer> inorder){
+        if (root == null)
+            return ;
+        if (root.left != null)
+            traverse(root.left, inorder);
+        inorder.add(root.val);
+        if (root.right != null)
+            traverse(root.right, inorder);
+    }
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> inorder = new ArrayList<>();
+        traverse(root, inorder);
+        return inorder;
+    }
+}
+
+
+Approach 2:
+
+class Solution {
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> inorder = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        while (root != null || !stack.isEmpty()) {
+            while (root != null){
+                stack.push(root);
+                root = root.left;
+            }
+
+            root = stack.pop();
+            inorder.add(root.val);
+            root = root.right;
+        }
+        return inorder;
+    }
+}
