@@ -1,0 +1,16 @@
+4. Sum of All Nodes: Given the root of a binary tree, calculate the sum of all node values using inorder or preorder traversal.
+Input: root = [10, 5, 15, 2, 7]
+Output: 39
+class Solution {
+    public static int find_sum(Node root){
+        if (root == null)
+            return 0;
+        int left = find_sum(root.left);
+        int right = find_sum(root.right);
+        return left+right+root.data;
+    }
+    static int sumBT(Node root) {
+        // code here
+        return find_sum(root);
+    }
+}
