@@ -1,0 +1,36 @@
+10. Maximum Path Sum: Given the root of a binary tree, find the maximum sum of any non-empty path. A path can start and end at any nodes.
+Input: root = [-10, 9, 20, null, null, 15, 7]
+Output: 42
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    static int max;
+    public static int traverse(TreeNode node){
+        if (node == null)
+            return 0;
+        int lv = Math.max(0, traverse(node.left));
+        int rv = Math.max(0, traverse(node.right));
+        int branchmax = Math.max(lv, rv)+node.val;
+        max = Math.max(max, Math.max(branchmax, lv+rv+node.val));
+        return branchmax;
+    }
+    public int maxPathSum(TreeNode root) {
+        max = Integer.MIN_VALUE;
+        traverse(root);
+        return max;
+    }
+}
+
